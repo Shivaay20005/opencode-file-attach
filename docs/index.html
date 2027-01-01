@@ -3,23 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>opencode-file-attach — Attach files, images and folders in the OpenCode terminal</title>
-<meta name="description" content="Free OpenCode plugin that adds a native file picker to the terminal prompt. Press Alt+A to attach files, folders, images, videos, PDFs and apps on Windows, macOS and Linux. Paste clipboard images with Ctrl+V.">
-<meta name="keywords" content="opencode plugin, opencode file attach, opencode file picker, attach files in opencode, opencode cli attach image, opencode tui plugin, terminal file picker, ai coding agent attachments, opencode image paste, opensource">
+<title>OpenCode File Attach — Native File Picker for OpenCode</title>
+<meta name="description" content="Attach files, folders, images, videos and PDFs inside the OpenCode terminal with Alt+A, Ctrl+P, /attach or Ctrl+V. Free, open-source, MIT.">
+<meta name="keywords" content="opencode file attach, opencode plugin, opencode file picker, attach files in opencode, how to attach files in opencode, opencode attach image, opencode paste image, opencode cli, opencode tui plugin, terminal file picker, ai coding agent attachments, typescript plugin, opensource, Windows, macOS, Linux">
 <meta name="author" content="Priyanshu (Shivaay)">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://shivaay20005.github.io/opencode-file-attach/">
+<link rel="alternate" type="text/markdown" href="opencode-file-attach.md">
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
 <meta property="og:type" content="website">
-<meta property="og:title" content="opencode-file-attach — attach files in the OpenCode terminal">
-<meta property="og:description" content="Native file picker for the OpenCode TUI. Alt+A to attach files, folders, images, videos, PDFs and apps. Windows, macOS, Linux. MIT.">
+<meta property="og:title" content="OpenCode File Attach — native file picker for the OpenCode TUI">
+<meta property="og:description" content="Attach files, folders, images, videos and PDFs in the OpenCode terminal with Alt+A, Ctrl+P, /attach or Ctrl+V. Free, open-source, MIT.">
 <meta property="og:url" content="https://shivaay20005.github.io/opencode-file-attach/">
 <meta property="og:image" content="https://shivaay20005.github.io/opencode-file-attach/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="opencode-file-attach — attach files, images and folders in the OpenCode terminal">
+<meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="opencode-file-attach — attach files in the OpenCode terminal">
-<meta name="twitter:description" content="Native file picker for the OpenCode TUI. Alt+A, Ctrl+P, /attach, or paste a screenshot with Ctrl+V.">
+<meta name="twitter:title" content="OpenCode File Attach — native file picker for the OpenCode TUI">
+<meta name="twitter:description" content="Attach files, folders, images, videos and PDFs in the OpenCode terminal. Alt+A, Ctrl+P, /attach, or paste a screenshot with Ctrl+V.">
 <meta name="twitter:image" content="https://shivaay20005.github.io/opencode-file-attach/assets/og.png">
+<meta name="twitter:image:alt" content="opencode-file-attach — native file picker for the OpenCode terminal">
 <meta name="theme-color" content="#0b0e14">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0e14'/%3E%3Cpath d='M18 40l10-16 8 12 6-8 6 12H18z' fill='%23ff7a1a'/%3E%3C/svg%3E">
 <style>
@@ -108,7 +113,17 @@
         "url": "https://github.com/Shivaay20005",
         "sameAs": ["https://github.com/Shivaay20005"]
       },
-      "keywords": "opencode plugin, opencode file picker, attach files in opencode, opencode terminal, file attachment, clipboard image paste, developer tools, TypeScript"
+      "keywords": "opencode file attach, opencode plugin, opencode file picker, attach files in opencode, opencode terminal, file attachment, clipboard image paste, developer tools, TypeScript",
+      "featureList": [
+        "Native OS file picker (Windows WinForms, macOS osascript, Linux zenity/kdialog/yad)",
+        "Multi-select files, folders, images, videos, PDFs and apps",
+        "Ctrl+V clipboard image and copied-file paste with clipboard restore",
+        "Alt+A keybind, Ctrl+P command palette, /attach and /file commands, + attach button",
+        "Offline, no telemetry, MIT licensed"
+      ],
+      "softwareHelp": "https://shivaay20005.github.io/opencode-file-attach/how-it-works.html",
+      "datePublished": "2027-01-01",
+      "dateModified": "2027-01-01"
     },
     {
       "@type": "FAQPage",
@@ -118,7 +133,34 @@
         {"@type": "Question", "name": "Can I attach images, videos, and PDFs?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Picked images, PDFs, and videos become attachment chips in the prompt. Apps and other file types are inserted as paths. Copy a screenshot and press Ctrl+V to attach from the clipboard."}},
         {"@type": "Question", "name": "How do I paste a clipboard image in OpenCode?", "acceptedAnswer": {"@type": "Answer", "text": "Copy an image or files to your clipboard and press Ctrl+V in the prompt. The plugin captures the clipboard, attaches the content, and restores your previous clipboard afterward."}},
         {"@type": "Question", "name": "Which platforms are supported?", "acceptedAnswer": {"@type": "Answer", "text": "Windows (PowerShell + WinForms), macOS (osascript), and Linux (zenity, kdialog, or yad, plus wl-clipboard or xclip)."}},
-        {"@type": "Question", "name": "Is opencode-file-attach free and private?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It is MIT licensed and runs locally. No telemetry, no network calls, no model calls. The plugin only supplies local file paths to OpenCode."}}
+        {"@type": "Question", "name": "Is opencode-file-attach free and private?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It is MIT licensed and runs locally. No telemetry, no network calls, no model calls. The plugin only supplies local file paths to OpenCode."}},
+        {"@type": "Question", "name": "How do I install opencode-file-attach?", "acceptedAnswer": {"@type": "Answer", "text": "Clone the repository, run install.ps1 on Windows PowerShell or ./install.sh on macOS and Linux, then run opencode reload. The installer copies tui.tsx, pick.ps1 and clipboard.ps1 into ~/.config/opencode/plugins/file-attach/."}},
+        {"@type": "Question", "name": "Which OpenCode version does it support?", "acceptedAnswer": {"@type": "Answer", "text": "Built and verified against @opencode/plugin 2.2.6. The plugin finds the prompt textarea structurally, so it survives placeholder changes after a conversation starts."}}
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://shivaay20005.github.io/opencode-file-attach/#website",
+      "url": "https://shivaay20005.github.io/opencode-file-attach/",
+      "name": "opencode-file-attach",
+      "description": "Native file picker plugin for the OpenCode terminal.",
+      "inLanguage": "en",
+      "publisher": {"@id": "https://shivaay20005.github.io/opencode-file-attach/#author"}
+    },
+    {
+      "@type": "Person",
+      "@id": "https://shivaay20005.github.io/opencode-file-attach/#author",
+      "name": "Priyanshu",
+      "alternateName": "Shivaay",
+      "url": "https://github.com/Shivaay20005",
+      "sameAs": ["https://github.com/Shivaay20005"]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://shivaay20005.github.io/opencode-file-attach/#breadcrumb",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://shivaay20005.github.io/opencode-file-attach/"},
+        {"@type": "ListItem", "position": 2, "name": "opencode-file-attach", "item": "https://shivaay20005.github.io/opencode-file-attach/"}
       ]
     }
   ]
@@ -130,7 +172,9 @@
   <div class="wrap">
     <div class="brand">opencode-<span>file-attach</span></div>
     <nav>
+      <a href="#what-is-it">Overview</a>
       <a href="#features">Features</a>
+      <a href="#how-it-works">How it works</a>
       <a href="#install">Install</a>
       <a href="#faq">FAQ</a>
       <a href="#developer">Developer</a>
@@ -166,6 +210,12 @@
 
 <span class="g">+ attach</span>   <span class="g">Alt+A</span>  <span class="g">Ctrl+V paste</span></div>
     </div>
+  </section>
+
+  <section id="what-is-it">
+    <h2>What is opencode-file-attach?</h2>
+    <p class="sub" style="font-size:17px;color:var(--ink);max-width:82ch">opencode-file-attach is a free, open-source plugin for the OpenCode terminal (TUI) that adds a native operating-system file picker to the prompt. Press <kbd>Alt</kbd>+<kbd>A</kbd> to attach files, folders, images, videos, PDFs, or apps, or press <kbd>Ctrl</kbd>+<kbd>V</kbd> to paste a clipboard image. It runs offline on Windows, macOS, and Linux, and supplies local file paths to OpenCode without any telemetry or network calls.</p>
+    <p class="sub" style="margin-bottom:0">In short: <strong>it is the missing attach button for the OpenCode CLI.</strong></p>
   </section>
 
   <section id="features">
@@ -233,6 +283,30 @@ opencode reload</pre>
     </div>
   </section>
 
+  <section id="use-cases">
+    <h2>What developers attach</h2>
+    <p class="sub">Any file type OpenCode can read, plus folders and media that become attachment chips.</p>
+    <div class="grid3">
+      <div class="card"><span class="n">UI bugs</span><h3>Screenshots</h3><p>Copy a screenshot and press Ctrl+V. The image lands in the prompt as an attachment chip, ready for your AI coding agent to inspect.</p></div>
+      <div class="card"><span class="n">Specs</span><h3>PDFs and documents</h3><p>Attach PDFs, Markdown, text, and office files by path so the model can read the spec or ticket without copy-paste.</p></div>
+      <div class="card"><span class="n">Demos</span><h3>Videos and recordings</h3><p>Attach MP4, MOV, and M4V files as chips — useful for bug recordings, walkthroughs, and UI feedback.</p></div>
+      <div class="card"><span class="n">Code</span><h3>Folders and projects</h3><p>Insert a folder path for quick context handoff, or multi-select files from anywhere on your drive.</p></div>
+      <div class="card"><span class="n">Binaries</span><h3>Apps and other files</h3><p>Pick any file type. Non-media files are inserted as clean paths; images, PDFs, videos and apps become chips.</p></div>
+      <div class="card"><span class="n">Debugging</span><h3>Logs and data</h3><p>Attach log files, CSVs, and JSON dumps directly from the terminal prompt — no copying into another folder.</p></div>
+    </div>
+  </section>
+
+  <section id="how-it-works">
+    <h2>How it works</h2>
+    <p class="sub">The plugin registers a command, keybinds, a clipboard paste handler, and a prompt button. Paths are inserted through OpenCode's own <code>prompt.paste</code> action, and your clipboard is restored afterward.</p>
+    <div class="grid3">
+      <div class="card"><span class="n">01 · Pick</span><h3>Open the picker</h3><p>Alt+A, /attach, Ctrl+P, or the + attach button opens your OS file dialog — WinForms, osascript, or zenity/kdialog/yad.</p></div>
+      <div class="card"><span class="n">02 · Insert</span><h3>Paths become chips</h3><p>Selected paths are written to the clipboard and dispatched through <code>prompt.paste</code>, so OpenCode's own attachment pipeline handles them.</p></div>
+      <div class="card"><span class="n">03 · Restore</span><h3>Clipboard comes back</h3><p>After 1.8 seconds the previous clipboard returns, unless you changed it in the meantime. Cancel leaves the prompt untouched.</p></div>
+    </div>
+    <p class="sub" style="margin:22px 0 0"><a href="how-it-works.html">Read the full architecture guide</a> · <a href="troubleshooting.html">Troubleshooting guide</a> · <a href="opencode-file-attach.md">Markdown version of this page</a></p>
+  </section>
+
   <section id="faq">
     <h2>FAQ</h2>
     <details open><summary>What is opencode-file-attach?</summary><p>A plugin for the OpenCode terminal (TUI) that opens your operating system's native file picker and inserts the chosen files, folders, images, videos, PDFs, or apps into the prompt. It is the missing attach button for OpenCode's CLI.</p></details>
@@ -241,6 +315,8 @@ opencode reload</pre>
     <details><summary>How do I paste a clipboard image in OpenCode?</summary><p>Copy an image or files to your clipboard and press Ctrl+V in the prompt. The plugin captures the clipboard content, attaches it, and restores your previous clipboard afterward.</p></details>
     <details><summary>Is it free? Does it send anything to the cloud?</summary><p>Free and open source under MIT. No telemetry, no network calls, no model calls. It runs local helper scripts and only supplies file paths to OpenCode.</p></details>
     <details><summary>Which OpenCode version does it support?</summary><p>Built and verified against @opencode/plugin 2.2.6. The plugin finds the prompt textarea structurally, so it survives placeholder changes after a conversation starts.</p></details>
+    <details><summary>How do I install opencode-file-attach?</summary><p>Clone the repository, run <code>.\install.ps1</code> on Windows PowerShell or <code>./install.sh</code> on macOS and Linux, then run <code>opencode reload</code>. The installer copies tui.tsx, pick.ps1, and clipboard.ps1 into <code>~/.config/opencode/plugins/file-attach/</code>. Nothing else in OpenCode is modified.</p></details>
+    <details><summary>Why isn't the + attach button visible?</summary><p>The button follows the active prompt textarea and hides if it cannot find one. Alt+A, Ctrl+P, and /attach still work regardless of the button. See the <a href="troubleshooting.html">troubleshooting guide</a>.</p></details>
   </section>
 
   <section id="developer">
@@ -248,9 +324,10 @@ opencode reload</pre>
     <div class="author">
       <div class="avatar">S</div>
       <div>
-        <h3 style="margin:0 0 6px">Shivaay — Priyanshu</h3>
+        <h3 style="margin:0 0 6px">Priyanshu (Shivaay)</h3>
         <p style="margin:0;color:var(--muted)">Developer building open-source tools for AI-assisted coding and terminal workflows. Creator of opencode-file-attach — made by heart for people who live in the terminal.</p>
-        <p style="margin:10px 0 0"><a href="https://github.com/Shivaay20005">github.com/Shivaay20005</a></p>
+        <p style="margin:10px 0 0"><a href="https://github.com/Shivaay20005">github.com/Shivaay20005</a> · <a href="https://github.com/Shivaay20005/opencode-file-attach">Repository</a> · <a href="https://github.com/Shivaay20005/opencode-file-attach/releases/tag/v1.0.0">Release v1.0.0</a></p>
+        <p style="margin:8px 0 0;color:var(--muted);font-size:13px">By Priyanshu (Shivaay) · Published January 1, 2027 · Last updated January 1, 2027</p>
       </div>
     </div>
     <div class="tags">
@@ -261,7 +338,7 @@ opencode reload</pre>
 
 <footer class="wrap">
   <span>MIT © Priyanshu (Shivaay)</span>
-  <span><a href="https://github.com/Shivaay20005/opencode-file-attach">GitHub</a> · <a href="https://github.com/Shivaay20005/opencode-file-attach/releases">Releases</a> · <a href="llms.txt">llms.txt</a></span>
+  <span><a href="https://github.com/Shivaay20005/opencode-file-attach">GitHub</a> · <a href="https://github.com/Shivaay20005/opencode-file-attach/releases">Releases</a> · <a href="how-it-works.html">How it works</a> · <a href="troubleshooting.html">Troubleshooting</a> · <a href="opencode-file-attach.md">Markdown</a> · <a href="llms.txt">llms.txt</a></span>
 </footer>
 </body>
 </html>

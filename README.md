@@ -242,7 +242,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) before opening a PR.
 
 ## About the developer
 
-**Shivaay** — Priyanshu on paper, [@Shivaay20005](https://github.com/Shivaay20005) on GitHub — is a developer who builds open-source tools for AI-assisted coding and terminal workflows. **opencode-file-attach** is one of those builds, made by heart for people who live in the terminal.
+**Priyanshu (Shivaay)** — [@Shivaay20005](https://github.com/Shivaay20005) on GitHub — is a developer who builds open-source tools for AI-assisted coding and terminal workflows. **opencode-file-attach** is one of those builds, made by heart for people who live in the terminal.
 
 | | |
 |---|---|

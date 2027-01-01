@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>opencode-file-attach Troubleshooting — Fix Attach Issues</title>
+<meta name="description" content="Fix opencode-file-attach problems: missing attach command, Alt+A not opening, Linux dialog tools, clipboard errors, Ctrl+V image paste, and reinstall steps.">
+<meta name="keywords" content="opencode file attach troubleshooting, opencode attach not working, opencode alt+a, zenity, wl-clipboard, xclip, opencode ctrl+v image">
+<meta name="author" content="Priyanshu (Shivaay)">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://shivaay20005.github.io/opencode-file-attach/troubleshooting.html">
+<link rel="alternate" type="text/markdown" href="opencode-file-attach.md">
+<meta property="og:type" content="article">
+<meta property="og:title" content="opencode-file-attach Troubleshooting — Fix Attach Issues">
+<meta property="og:description" content="Fix missing attach command, Alt+A conflicts, Linux dialog tools, clipboard errors, Ctrl+V image paste, and reinstalling.">
+<meta property="og:url" content="https://shivaay20005.github.io/opencode-file-attach/troubleshooting.html">
+<meta property="og:image" content="https://shivaay20005.github.io/opencode-file-attach/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="opencode-file-attach troubleshooting guide">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="opencode-file-attach Troubleshooting">
+<meta name="twitter:description" content="Fix attach and clipboard paste issues in the OpenCode terminal.">
+<meta name="twitter:image" content="https://shivaay20005.github.io/opencode-file-attach/assets/og.png">
+<meta name="theme-color" content="#0b0e14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0e14'/%3E%3Cpath d='M18 40l10-16 8 12 6-8 6 12H18z' fill='%23ff7a1a'/%3E%3C/svg%3E">
+<style>
+  :root{--bg:#0b0e14;--panel:#111722;--line:#1f2938;--ink:#e8edf5;--muted:#93a1b5;--accent:#ff7a1a;--accent2:#ffb347;--ok:#3ddc97}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background-image:radial-gradient(900px 400px at 15% -10%,rgba(255,122,26,.14),transparent 60%)}
+  a{color:var(--accent2);text-decoration:none}
+  a:hover{text-decoration:underline}
+  code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+  .wrap{max-width:900px;margin:0 auto;padding:0 24px}
+  header{position:sticky;top:0;z-index:10;backdrop-filter:blur(10px);background:rgba(11,14,20,.82);border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;max-width:1080px}
+  .brand{font-weight:700;font-size:15px;letter-spacing:.02em;color:var(--ink)}
+  .brand span{color:var(--accent)}
+  nav a{margin-left:18px;font-size:14px;color:var(--muted)}
+  nav a:hover{color:var(--ink)}
+  main{padding:56px 0 40px}
+  .crumb{font-size:13px;color:var(--muted);margin-bottom:22px}
+  h1{font-size:clamp(30px,4.6vw,44px);line-height:1.08;letter-spacing:-.03em;margin:0 0 14px}
+  .lede{color:var(--muted);font-size:17px;max-width:70ch;margin:0 0 14px}
+  .byline{font-size:13px;color:var(--muted);margin:0 0 30px}
+  h2{font-size:clamp(21px,2.6vw,27px);letter-spacing:-.02em;margin:38px 0 10px}
+  p{margin:0 0 14px}
+  ul,ol{margin:0 0 14px;padding-left:22px;color:#c9d4e3}
+  li{margin-bottom:6px}
+  code{background:#0f1520;border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:14px;color:#e8edf5}
+  pre{background:#080b11;border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow:auto;font-size:13.5px;color:#d7e0ec}
+  pre code{background:none;border:0;padding:0}
+  .note{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:18px 0}
+  footer{border-top:1px solid var(--line);padding:26px 0 46px;color:var(--muted);font-size:14px}
+  footer .wrap{max-width:1080px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
+  @media(max-width:860px){nav{display:none}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "opencode-file-attach Troubleshooting",
+      "description": "Fix opencode-file-attach problems: missing attach command, Alt+A not opening, Linux dialog tools, clipboard errors, Ctrl+V image paste, and reinstalling.",
+      "url": "https://shivaay20005.github.io/opencode-file-attach/troubleshooting.html",
+      "mainEntityOfPage": "https://shivaay20005.github.io/opencode-file-attach/troubleshooting.html",
+      "datePublished": "2027-01-01",
+      "dateModified": "2027-01-01",
+      "inLanguage": "en",
+      "author": {"@type": "Person", "name": "Priyanshu", "alternateName": "Shivaay", "url": "https://github.com/Shivaay20005"},
+      "publisher": {"@type": "Person", "name": "Priyanshu", "alternateName": "Shivaay", "url": "https://github.com/Shivaay20005"},
+      "about": {"@type": "SoftwareApplication", "name": "opencode-file-attach", "codeRepository": "https://github.com/Shivaay20005/opencode-file-attach"}
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://shivaay20005.github.io/opencode-file-attach/"},
+        {"@type": "ListItem", "position": 2, "name": "Troubleshooting", "item": "https://shivaay20005.github.io/opencode-file-attach/troubleshooting.html"}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="./">opencode-<span>file-attach</span></a>
+    <nav>
+      <a href="./#features">Features</a>
+      <a href="./#install">Install</a>
+      <a href="./#faq">FAQ</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="https://github.com/Shivaay20005/opencode-file-attach">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="crumb"><a href="./">opencode-file-attach</a> / Troubleshooting</div>
+  <h1>Troubleshooting opencode-file-attach</h1>
+  <p class="lede">Quick fixes for the attach command, Alt+A, native file dialogs, clipboard errors, and Ctrl+V image paste in the OpenCode terminal.</p>
+  <p class="byline">By Priyanshu (Shivaay) · Published January 1, 2027 · Last updated January 1, 2027</p>
+
+  <h2>The command does not appear in Ctrl+P</h2>
+  <ol>
+    <li>Confirm the plugin files exist:</li>
+  </ol>
+  <pre><code>ls ~/.config/opencode/plugins/file-attach/
+# tui.tsx  pick.ps1  clipboard.ps1  LICENSE</code></pre>
+  <p>On Windows PowerShell:</p>
+  <pre><code>Get-ChildItem "$HOME\.config\opencode\plugins\file-attach"</code></pre>
+  <ol start="2">
+    <li>Restart OpenCode completely, or run <code>opencode reload</code>.</li>
+    <li>Press <code>Ctrl+P</code> and search for <code>Attach</code>.</li>
+    <li>If another plugin claims a conflicting keybind for <code>Alt+A</code>, use <code>Ctrl+P</code> or <code>/attach</code> instead. The keybind is <code>Alt+A</code>; slash commands are <code>/attach</code> and <code>/file</code>.</li>
+  </ol>
+  <p>The command is registered with <code>palette: true</code> and <code>suggested: true</code>. If it still does not appear, OpenCode may have changed how TUI plugin commands are surfaced; include your OpenCode and <code>@opencode/plugin</code> versions in an issue.</p>
+
+  <h2>Alt+A does not open the dialog</h2>
+  <ul>
+    <li>Your terminal or window manager may reserve <code>Alt+A</code>. Use <code>Ctrl+P</code> or <code>/attach</code>.</li>
+    <li>Try the <code>+ attach</code> button in the prompt.</li>
+    <li>Make sure the plugin loaded: search for <code>Attach</code> in the command palette.</li>
+  </ul>
+
+  <h2>The dialog opens behind the terminal</h2>
+  <p>Windows uses a hidden top-most owner window to keep the picker in front. If it still appears behind, focus OpenCode and retry. On Linux, dialog stacking is controlled by your window manager.</p>
+
+  <h2>Linux: no native file dialog found</h2>
+  <p>Install one of the supported dialog tools:</p>
+  <pre><code># Debian / Ubuntu
+sudo apt install zenity
+
+# Fedora
+sudo dnf install zenity
+
+# Arch
+sudo pacman -S zenity</code></pre>
+  <p><code>kdialog</code> (KDE) and <code>yad</code> are also supported. The plugin tries <code>zenity</code>, then <code>kdialog</code>, then <code>yad</code>.</p>
+
+  <h2>"Could not open the system clipboard"</h2>
+  <p>The plugin pastes paths by writing them to the system clipboard, dispatching OpenCode's <code>prompt.paste</code>, then restoring your clipboard after 1.8 seconds. If no clipboard writer works, you get this error.</p>
+  <pre><code># Wayland
+sudo apt install wl-clipboard
+
+# X11
+sudo apt install xclip</code></pre>
+  <p>macOS includes <code>pbcopy</code>/<code>pbpaste</code>. Windows includes PowerShell clipboard cmdlets.</p>
+
+  <h2>Ctrl+V does not attach a copied image</h2>
+  <p>The plugin intercepts <code>Ctrl+V</code> only while the prompt textarea is focused and only when the clipboard holds an image or copied files.</p>
+  <ul>
+    <li><strong>Windows:</strong> restart OpenCode after reinstalling so <code>clipboard.ps1</code> is present next to <code>tui.tsx</code>. Verify the installed folder contains <code>clipboard.ps1</code>.</li>
+    <li><strong>macOS:</strong> copied images usually arrive as <code>PNGf</code> or <code>TIFF</code>; the plugin converts TIFF with <code>sips</code>.</li>
+    <li><strong>Linux:</strong> install <code>wl-clipboard</code> (Wayland) or <code>xclip</code> (X11). Check <code>wl-paste --list-types</code> while the image is copied; <code>image/png</code> must be listed.</li>
+    <li><strong>Clipboard holds only text:</strong> the plugin falls through to OpenCode's built-in paste, so text behavior is unchanged.</li>
+    <li>If the clipboard changes during the 1.8 s paste window, the plugin restores the original image/file list only when the helper still owns the clipboard.</li>
+  </ul>
+
+  <h2>Only some selected files became attachment chips</h2>
+  <p>This is expected. Images, PDFs, and videos (<code>.png</code>, <code>.jpg</code>, <code>.jpeg</code>, <code>.gif</code>, <code>.webp</code>, <code>.avif</code>, <code>.svg</code>, <code>.pdf</code>, <code>.mp4</code>, <code>.mov</code>, <code>.m4v</code>) are inserted so OpenCode can turn them into attachment chips. Other files are inserted as plain paths, and OpenCode or the active model decides how to read them. <code>Ctrl+V</code> with an image in the clipboard writes a temporary PNG and pastes its path through the same attachment pipeline.</p>
+
+  <h2>Folder picker inserts a path instead of uploading a folder</h2>
+  <p>Folder mode is intentionally a path insertion. It does not walk directories or attach every file inside. Use Files mode to multi-select specific files.</p>
+
+  <h2>+ attach button is missing or in the wrong place</h2>
+  <p>The button follows the active prompt textarea. It hides if no prompt textarea can be found. If it is misplaced, include terminal width and height, OpenCode version, whether it happens in a new session or after the first message, and a screenshot if possible. <code>Alt+A</code>, <code>Ctrl+P</code>, and <code>/attach</code> do not depend on the button position.</p>
+
+  <h2>The picker cancels immediately or does nothing</h2>
+  <ul>
+    <li>Check whether you pressed Escape or closed the dialog.</li>
+    <li>On macOS, verify <code>osascript</code> is on <code>PATH</code>.</li>
+    <li>On Windows, verify PowerShell 5.1+ is available: <code>powershell.exe -NoProfile -Command "$PSVersionTable.PSVersion"</code>.</li>
+    <li>Check the OpenCode log for the "Attach failed" toast message.</li>
+  </ul>
+
+  <h2>Reinstall</h2>
+  <pre><code># Windows
+.\install.ps1
+
+# macOS / Linux
+./install.sh</code></pre>
+  <p>Re-running overwrites the installed plugin copy. It does not change <code>opencode.json</code> or other config. Restart OpenCode afterward.</p>
+
+  <h2>Complete uninstall</h2>
+  <pre><code># Windows
+.\install.ps1 -Uninstall
+
+# macOS / Linux
+./install.sh --uninstall</code></pre>
+  <p>Or delete <code>~/.config/opencode/plugins/file-attach/</code> manually and restart OpenCode.</p>
+
+  <div class="note">
+    <strong>Still stuck?</strong> <a href="https://github.com/Shivaay20005/opencode-file-attach/issues/new/choose">Open an issue</a> with your OS, OpenCode version, and the exact toast message. · <a href="how-it-works.html">How it works</a> · <a href="./#install">Install guide</a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>MIT © Priyanshu (Shivaay)</span>
+    <span><a href="./">Home</a> · <a href="how-it-works.html">How it works</a> · <a href="llms.txt">llms.txt</a></span>
+  </div>
+</footer>
+</body>
+</html>

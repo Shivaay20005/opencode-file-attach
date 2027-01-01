@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How opencode-file-attach works — OpenCode File Attach</title>
+<meta name="description" content="Architecture of opencode-file-attach: command surface, Ctrl+V clipboard bridge, prompt.paste insertion, textarea locator, picker contract, and guardrails.">
+<meta name="keywords" content="opencode file attach, opencode plugin architecture, opencode prompt.paste, opencode tui plugin, clipboard bridge, textarea locator">
+<meta name="author" content="Priyanshu (Shivaay)">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://shivaay20005.github.io/opencode-file-attach/how-it-works.html">
+<link rel="alternate" type="text/markdown" href="opencode-file-attach.md">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How opencode-file-attach works — OpenCode File Attach">
+<meta property="og:description" content="Command surface, Ctrl+V clipboard bridge, prompt.paste insertion, textarea locator, picker contract and guardrails.">
+<meta property="og:url" content="https://shivaay20005.github.io/opencode-file-attach/how-it-works.html">
+<meta property="og:image" content="https://shivaay20005.github.io/opencode-file-attach/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How opencode-file-attach works in the OpenCode terminal">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How opencode-file-attach works">
+<meta name="twitter:description" content="Architecture of the native file picker plugin for the OpenCode terminal.">
+<meta name="twitter:image" content="https://shivaay20005.github.io/opencode-file-attach/assets/og.png">
+<meta name="theme-color" content="#0b0e14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0e14'/%3E%3Cpath d='M18 40l10-16 8 12 6-8 6 12H18z' fill='%23ff7a1a'/%3E%3C/svg%3E">
+<style>
+  :root{--bg:#0b0e14;--panel:#111722;--line:#1f2938;--ink:#e8edf5;--muted:#93a1b5;--accent:#ff7a1a;--accent2:#ffb347;--ok:#3ddc97}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background-image:radial-gradient(900px 400px at 15% -10%,rgba(255,122,26,.14),transparent 60%)}
+  a{color:var(--accent2);text-decoration:none}
+  a:hover{text-decoration:underline}
+  code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+  .wrap{max-width:900px;margin:0 auto;padding:0 24px}
+  header{position:sticky;top:0;z-index:10;backdrop-filter:blur(10px);background:rgba(11,14,20,.82);border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;max-width:1080px}
+  .brand{font-weight:700;font-size:15px;letter-spacing:.02em;color:var(--ink)}
+  .brand span{color:var(--accent)}
+  nav a{margin-left:18px;font-size:14px;color:var(--muted)}
+  nav a:hover{color:var(--ink)}
+  main{padding:56px 0 40px}
+  .crumb{font-size:13px;color:var(--muted);margin-bottom:22px}
+  h1{font-size:clamp(30px,4.6vw,44px);line-height:1.08;letter-spacing:-.03em;margin:0 0 14px}
+  .lede{color:var(--muted);font-size:17px;max-width:70ch;margin:0 0 14px}
+  .byline{font-size:13px;color:var(--muted);margin:0 0 30px}
+  h2{font-size:clamp(21px,2.6vw,27px);letter-spacing:-.02em;margin:38px 0 10px}
+  h3{font-size:17px;margin:24px 0 8px}
+  p{margin:0 0 14px}
+  ul,ol{margin:0 0 14px;padding-left:22px;color:#c9d4e3}
+  li{margin-bottom:6px}
+  code{background:#0f1520;border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:14px;color:#e8edf5}
+  pre{background:#080b11;border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow:auto;font-size:13.5px;color:#d7e0ec}
+  pre code{background:none;border:0;padding:0}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;margin:0 0 18px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+  .tablewrap{border:1px solid var(--line);border-radius:12px;overflow:auto;background:var(--panel)}
+  .note{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:18px 0}
+  footer{border-top:1px solid var(--line);padding:26px 0 46px;color:var(--muted);font-size:14px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
+  footer .wrap{max-width:1080px}
+  @media(max-width:860px){nav{display:none}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "How opencode-file-attach works",
+      "description": "Architecture of the opencode-file-attach plugin: command surface, Ctrl+V clipboard bridge, prompt.paste insertion, textarea locator, picker contract and guardrails.",
+      "url": "https://shivaay20005.github.io/opencode-file-attach/how-it-works.html",
+      "mainEntityOfPage": "https://shivaay20005.github.io/opencode-file-attach/how-it-works.html",
+      "datePublished": "2027-01-01",
+      "dateModified": "2027-01-01",
+      "inLanguage": "en",
+      "author": {"@type": "Person", "name": "Priyanshu", "alternateName": "Shivaay", "url": "https://github.com/Shivaay20005"},
+      "publisher": {"@type": "Person", "name": "Priyanshu", "alternateName": "Shivaay", "url": "https://github.com/Shivaay20005"},
+      "about": {"@type": "SoftwareApplication", "name": "opencode-file-attach", "codeRepository": "https://github.com/Shivaay20005/opencode-file-attach"}
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://shivaay20005.github.io/opencode-file-attach/"},
+        {"@type": "ListItem", "position": 2, "name": "How it works", "item": "https://shivaay20005.github.io/opencode-file-attach/how-it-works.html"}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="./">opencode-<span>file-attach</span></a>
+    <nav>
+      <a href="./#features">Features</a>
+      <a href="./#install">Install</a>
+      <a href="./#faq">FAQ</a>
+      <a href="troubleshooting.html">Troubleshooting</a>
+      <a href="https://github.com/Shivaay20005/opencode-file-attach">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="crumb"><a href="./">opencode-file-attach</a> / How it works</div>
+  <h1>How opencode-file-attach works</h1>
+  <p class="lede">The plugin adds a native file picker to the OpenCode terminal UI without patching OpenCode or calling an API. It registers a command, keybinds, a clipboard paste handler, and a prompt button, then inserts paths through OpenCode's own <code>prompt.paste</code> action.</p>
+  <p class="byline">By Priyanshu (Shivaay) · Published January 1, 2027 · Last updated January 1, 2027</p>
+
+  <h2>Plugin surface</h2>
+  <p><code>tui.tsx</code> exports a single <code>Plugin.define</code> entry:</p>
+  <ul>
+    <li><strong>ID:</strong> <code>shivaay.file-attach.tui</code></li>
+    <li><strong>Command ID:</strong> <code>shivaay.file.attach</code> (<code>Alt+A</code>, <code>/attach</code>, <code>/file</code>, command palette)</li>
+    <li><strong>Paste command ID:</strong> <code>shivaay.file.paste</code> (<code>Ctrl+V</code> in the prompt)</li>
+    <li><strong>Palette:</strong> <code>palette: true</code>, <code>suggested: true</code></li>
+    <li><strong>UI:</strong> an absolute-positioned <code>+ attach</code> button aligned to the prompt textarea</li>
+  </ul>
+  <p>On setup, the plugin registers:</p>
+  <ol>
+    <li>A <code>mode: "global"</code> keymap layer with priority 10 for <code>shivaay.file.attach</code>.</li>
+    <li>A <code>mode: "global"</code> keymap layer with priority 20, targeted at the prompt textarea, for <code>shivaay.file.paste</code> on <code>Ctrl+V</code>.</li>
+    <li>An <code>app</code> slot containing the overlay button and another containing the command registration component.</li>
+    <li>A persistent Windows clipboard helper process (started lazily on first paste).</li>
+  </ol>
+  <p>Slot dispose functions and <code>clipboardHelper.dispose()</code> are called when the plugin unloads.</p>
+
+  <h2>Ctrl+V clipboard attachments</h2>
+  <p>Plain text pasting stays on OpenCode's built-in <code>prompt.paste</code> path. The plugin only intercepts <code>Ctrl+V</code> when the clipboard contains an image, or files copied from Explorer, Finder, or a file manager.</p>
+  <ol>
+    <li><code>Ctrl+V</code> fires <code>shivaay.file.paste</code> while the prompt textarea is focused.</li>
+    <li>The clipboard snapshot is captured:
+      <ul>
+        <li><strong>Windows:</strong> persistent PowerShell helper checks <code>ContainsImage()</code> (saves PNG) and <code>ContainsFileDropList()</code>.</li>
+        <li><strong>macOS:</strong> <code>osascript</code> detects PNG/TIFF clipboard image, writes PNG, or reads file aliases.</li>
+        <li><strong>Linux:</strong> <code>wl-paste --list-types</code> / <code>xclip -t TARGETS</code> looks for <code>image/png</code> or <code>text/uri-list</code>.</li>
+      </ul>
+    </li>
+    <li>If the clipboard holds neither image nor files, the plugin dispatches OpenCode's <code>prompt.paste</code> immediately. Text behavior is unchanged.</li>
+    <li>Otherwise it writes the temp image path or newline-separated file paths to the clipboard, dispatches <code>prompt.paste</code> so OpenCode creates the attachment chips, waits 1.8 seconds, and restores the original clipboard image/file list.</li>
+    <li>On repeated key presses while a paste is in flight, <code>pasteRunning</code> drops the extra event.</li>
+  </ol>
+
+  <h2>Prompt insertion</h2>
+  <p>OpenCode exposes a keymap action named <code>prompt.paste</code>. The plugin uses the system clipboard as the bridge to that action:</p>
+  <ol>
+    <li>Save the current clipboard text with <code>readClipboard()</code>.</li>
+    <li>Write selected paths joined by newlines with <code>writeClipboard(payload)</code>.</li>
+    <li>Dispatch <code>prompt.paste</code>.</li>
+    <li>Wait 1800 ms.</li>
+    <li>Read the clipboard again. If it still equals the payload and a previous clipboard value existed, restore the previous value.</li>
+    <li>Show a success toast describing the counts of attachments and paths.</li>
+  </ol>
+  <p>If the clipboard changed in the meantime, the plugin leaves the user's new clipboard untouched. That check prevents clobbering something copied during the paste window. If no clipboard tool is available, the plugin reports: "Could not open the system clipboard".</p>
+
+  <h2>Textarea locator</h2>
+  <p>The <code>+ attach</code> button is positioned relative to the active prompt textarea. Finding that node uses two signals:</p>
+  <ul>
+    <li><strong>Structural check (<code>isTextarea</code>):</strong> the node has a callable <code>handlePaste</code>, a callable <code>submit</code>, and an <code>extmarks</code> member.</li>
+    <li><strong>Visibility and geometry:</strong> <code>visible !== false</code>, width greater than the button width, positive height, finite <code>screenX</code>/<code>screenY</code>.</li>
+  </ul>
+  <p>Candidates are collected from <code>renderer.root</code>. Selection order:</p>
+  <ol>
+    <li>If the renderer's focused editor or renderable is a candidate, use it.</li>
+    <li>Otherwise prefer candidates whose placeholder starts with <code>"Ask anything"</code>.</li>
+    <li>Otherwise use the bottom-most candidate, breaking ties by width.</li>
+  </ol>
+  <p>This avoids relying on the placeholder alone, because active sessions render the prompt without one. The overlay recalculates its position immediately, in a microtask, every 250 ms, and on renderer resize. A position update is skipped when the computed left/top/width match the current signal value.</p>
+
+  <h2>Picker contract</h2>
+  <p>The picker contract is intentionally simple. The TypeScript side expects one of:</p>
+  <ul>
+    <li>Exit code <code>0</code> and an output file containing paths, one per line.</li>
+    <li>Exit code <code>3</code> and no paths (cancelled).</li>
+    <li>Non-zero other exit code, surfaced as an error toast.</li>
+  </ul>
+  <h3>Windows</h3>
+  <p><code>pick.ps1</code> uses <code>System.Windows.Forms.OpenFileDialog</code> for files and <code>FolderBrowserDialog</code> for folders. A hidden top-most owner form keeps the dialog above the terminal. Results are written as UTF-8 without BOM to the <code>-OutFile</code> path.</p>
+  <h3>macOS</h3>
+  <p>File mode runs AppleScript: <code>set picked to choose file with multiple selections allowed</code>. Folder mode runs <code>choose folder</code>. Cancel (<code>-128</code>) is mapped to a cancelled result. <code>posix path</code> returns absolute paths.</p>
+  <h3>Linux</h3>
+  <p>The plugin probes <code>zenity</code>, <code>kdialog</code>, and <code>yad</code> in that order. Cancel exits with code 1 for these dialogs. If none is installed, it throws a message naming the missing dialogs.</p>
+
+  <h2>Clipboard tools</h2>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Platform</th><th>Text read/write</th><th>Image / file paste capture</th></tr></thead>
+    <tbody>
+      <tr><td>Windows</td><td>PowerShell <code>Get-Clipboard -Raw</code> / <code>Set-Clipboard</code></td><td>Persistent <code>clipboard.ps1</code> helper: WinForms clipboard image PNG + <code>FileDropList</code></td></tr>
+      <tr><td>macOS</td><td><code>pbpaste</code> / <code>pbcopy</code></td><td><code>osascript</code> clipboard <code>PNGf</code>/<code>TIFF</code>; <code>sips</code> converts TIFF to PNG; <code>the clipboard as list</code> for Finder files</td></tr>
+      <tr><td>Linux (Wayland)</td><td><code>wl-paste --no-newline</code> / <code>wl-copy</code></td><td><code>wl-paste --list-types</code>, then <code>--type image/png</code> or <code>text/uri-list</code>; restore via <code>wl-copy --type</code></td></tr>
+      <tr><td>Linux (X11)</td><td><code>xclip -selection clipboard -out</code> / <code>xsel --clipboard --output</code></td><td><code>xclip -t TARGETS</code>, then <code>-t image/png</code> or <code>-t text/uri-list</code></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>The Windows helper is a long-lived PowerShell process reading one command per line (<code>check &lt;png path&gt;</code>, <code>restore</code>, <code>quit</code>). Keeping it alive removes the ~300 ms PowerShell startup cost from every <code>Ctrl+V</code>. It exits automatically after 5 idle minutes and is killed on plugin unload.</p>
+
+  <h2>Guardrails</h2>
+  <ul>
+    <li>One attach operation runs at a time (<code>running</code> flag and disabled-looking busy label).</li>
+    <li>One clipboard paste runs at a time (<code>pasteRunning</code> flag).</li>
+    <li>Paths longer than 4096 characters are skipped.</li>
+    <li>The path list is deduplicated with a <code>Set</code>.</li>
+    <li>Up to 32 paths are accepted per pick or clipboard file drop.</li>
+    <li>Temp picker output and clipboard image snapshots live under the OS temp directory in <code>opencode-file-attach/</code>.</li>
+    <li><code>pick.ps1</code> and <code>clipboard.ps1</code> resolve next to the plugin module first, then fallback <code>~/.config/opencode/plugins/file-attach/</code>.</li>
+    <li>Errors are truncated to 220 characters in error toast messages.</li>
+  </ul>
+
+  <h2>Failure modes</h2>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Failure</th><th>Behavior</th></tr></thead>
+    <tbody>
+      <tr><td>No dialog tool present</td><td>Error toast naming <code>zenity</code> or <code>kdialog</code></td></tr>
+      <tr><td>No text clipboard tool present</td><td>Error toast: "Could not open the system clipboard"</td></tr>
+      <tr><td>Clipboard image capture fails</td><td>Falls back to OpenCode's built-in <code>prompt.paste</code></td></tr>
+      <tr><td>Picker cancelled</td><td>Silent return; no toast, no clipboard writes</td></tr>
+      <tr><td>Empty selection</td><td>Warning toast: "Nothing selected"</td></tr>
+      <tr><td>Picker exits unexpectedly</td><td>Error toast with stderr or exit code</td></tr>
+      <tr><td>Clipboard unavailable on Windows</td><td>Error toast; attach aborts before paste</td></tr>
+      <tr><td>Textarea not found</td><td>Button hidden; command and shortcut still work</td></tr>
+      <tr><td><code>Ctrl+V</code> pressed outside the prompt</td><td>The paste layer is not targeted there; built-in behavior applies</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>Compatibility note</h2>
+  <p>The locator reads OpenCode renderer internals (<code>renderer.root</code>, <code>screenX</code>, <code>screenY</code>, <code>currentFocusedEditor</code>). Those are not a guaranteed public API. Updates to OpenCode may require updating the locator heuristics. The picker, command registration, and clipboard bridge are independent of the locator.</p>
+
+  <div class="note">
+    <strong>Next steps:</strong> <a href="./#install">Install opencode-file-attach</a> · <a href="troubleshooting.html">Troubleshooting guide</a> · <a href="https://github.com/Shivaay20005/opencode-file-attach">Source on GitHub</a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap" style="display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between">
+    <span>MIT © Priyanshu (Shivaay)</span>
+    <span><a href="./">Home</a> · <a href="troubleshooting.html">Troubleshooting</a> · <a href="llms.txt">llms.txt</a></span>
+  </div>
+</footer>
+</body>
+</html>
