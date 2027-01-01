@@ -242,11 +242,11 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) before opening a PR.
 
 ## About the developer
 
-**Shivaay** — Priyanshu Yadav on paper, [@Shivaay20005](https://github.com/Shivaay20005) on GitHub — is a developer who builds open-source tools for AI-assisted coding and terminal workflows. **opencode-file-attach** is one of those builds, made by heart for people who live in the terminal.
+**Shivaay** — Priyanshu on paper, [@Shivaay20005](https://github.com/Shivaay20005) on GitHub — is a developer who builds open-source tools for AI-assisted coding and terminal workflows. **opencode-file-attach** is one of those builds, made by heart for people who live in the terminal.
 
 | | |
 |---|---|
-| Developer | Priyanshu Yadav (Shivaay) |
+| Developer | Priyanshu (Shivaay) |
 | GitHub | [@Shivaay20005](https://github.com/Shivaay20005) |
 | Project | [opencode-file-attach](https://github.com/Shivaay20005/opencode-file-attach) |
 | Made with | Care, curiosity, and a lot of terminal time |
@@ -259,4 +259,4 @@ If this plugin saved you a few seconds every day, star the repo, share it with y
 
 ## License
 
-MIT © [Priyanshu Yadav (Shivaay)](https://github.com/Shivaay20005)
+MIT © [Priyanshu (Shivaay)](https://github.com/Shivaay20005)

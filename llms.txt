@@ -5,7 +5,7 @@
 - Repository: https://github.com/Shivaay20005/opencode-file-attach
 - Releases: https://github.com/Shivaay20005/opencode-file-attach/releases
 - Documentation site: https://shivaay20005.github.io/opencode-file-attach/
-- Author: Shivaay (Priyanshu Yadav) — https://github.com/Shivaay20005
+- Author: Shivaay (Priyanshu) — https://github.com/Shivaay20005
 - License: MIT
 - Version: 1.0.0
 - Built with: TypeScript, OpenCode plugin API 2.2.6
