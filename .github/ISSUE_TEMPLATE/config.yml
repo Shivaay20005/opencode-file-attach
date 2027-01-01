@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Troubleshooting guide
+    url: https://github.com/Shivaay20005/opencode-file-attach/blob/main/docs/troubleshooting.md
+    about: Check common shortcut, picker, palette, and clipboard fixes first.
+  - name: Security report
+    url: https://github.com/Shivaay20005/opencode-file-attach/security/advisories/new
+    about: Report vulnerabilities privately.

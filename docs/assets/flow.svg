@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="260" viewBox="0 0 1120 260" role="img" aria-label="Attach flow: trigger the plugin, choose files or folder, native picker returns paths, plugin restores clipboard and pastes into the prompt">
+  <defs>
+    <style>
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
+      .label { font-family: Inter, "Segoe UI", system-ui, sans-serif; font-weight: 650; }
+      .desc { font-family: Inter, "Segoe UI", system-ui, sans-serif; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#455865"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="260" rx="16" fill="#0a0f13"/>
+
+  <g transform="translate(28 52)">
+    <rect width="224" height="152" rx="12" fill="#0e151b" stroke="#24333d"/>
+    <text x="20" y="32" class="mono" font-size="12" fill="#ffb454" letter-spacing="1.2">01 / TRIGGER</text>
+    <text x="20" y="64" class="label" font-size="18" fill="#f4f8fb">Open the picker</text>
+    <text x="20" y="92" class="mono" font-size="14" fill="#b7c6d1">Alt+A</text>
+    <text x="20" y="116" class="mono" font-size="14" fill="#b7c6d1">Ctrl+P -> Attach</text>
+    <text x="20" y="140" class="mono" font-size="14" fill="#b7c6d1">/attach or + attach</text>
+  </g>
+  <line x1="260" y1="128" x2="288" y2="128" stroke="#455865" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <g transform="translate(298 52)">
+    <rect width="224" height="152" rx="12" fill="#0e151b" stroke="#24333d"/>
+    <text x="20" y="32" class="mono" font-size="12" fill="#5eead4" letter-spacing="1.2">02 / CHOOSE</text>
+    <text x="20" y="64" class="label" font-size="18" fill="#f4f8fb">Pick files or folder</text>
+    <text x="20" y="92" class="desc" font-size="14" fill="#b7c6d1">Native dialog on Windows,</text>
+    <text x="20" y="114" class="desc" font-size="14" fill="#b7c6d1">macOS, and Linux. Multi-select</text>
+    <text x="20" y="136" class="desc" font-size="14" fill="#b7c6d1">up to 32 paths.</text>
+  </g>
+  <line x1="530" y1="128" x2="558" y2="128" stroke="#455865" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <g transform="translate(568 52)">
+    <rect width="224" height="152" rx="12" fill="#0e151b" stroke="#24333d"/>
+    <text x="20" y="32" class="mono" font-size="12" fill="#ffb454" letter-spacing="1.2">03 / INSERT</text>
+    <text x="20" y="64" class="label" font-size="18" fill="#f4f8fb">Paste into prompt</text>
+    <text x="20" y="92" class="desc" font-size="14" fill="#b7c6d1">Paths go through the native</text>
+    <text x="20" y="114" class="desc" font-size="14" fill="#b7c6d1">prompt paste path. Images,</text>
+    <text x="20" y="136" class="desc" font-size="14" fill="#b7c6d1">PDFs and video attach.</text>
+  </g>
+  <line x1="800" y1="128" x2="828" y2="128" stroke="#455865" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <g transform="translate(838 52)">
+    <rect width="254" height="152" rx="12" fill="#101a14" stroke="#2a4b38"/>
+    <text x="20" y="32" class="mono" font-size="12" fill="#7ae0b0" letter-spacing="1.2">04 / RESTORE</text>
+    <text x="20" y="64" class="label" font-size="18" fill="#f4f8fb">Clipboard put back</text>
+    <text x="20" y="92" class="desc" font-size="14" fill="#b7c6d1">The plugin saves what you had</text>
+    <text x="20" y="114" class="desc" font-size="14" fill="#b7c6d1">copied, pastes the paths, then</text>
+    <text x="20" y="136" class="desc" font-size="14" fill="#b7c6d1">restores it after 1.8 seconds.</text>
+  </g>
+</svg>

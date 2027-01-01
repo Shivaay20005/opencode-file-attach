@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Typecheck and contract checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - name: Check install script syntax
+        run: bash -n install.sh
+      - name: Check SVG assets are well-formed XML
+        run: |
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          for path in ("docs/assets/hero.svg", "docs/assets/flow.svg"):
+              ET.parse(path)
+              print(f"ok {path}")
+          PY
