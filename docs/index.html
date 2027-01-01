@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>opencode-file-attach — Attach files, images and folders in the OpenCode terminal</title>
+<meta name="description" content="Free OpenCode plugin that adds a native file picker to the terminal prompt. Press Alt+A to attach files, folders, images, videos, PDFs and apps on Windows, macOS and Linux. Paste clipboard images with Ctrl+V.">
+<meta name="keywords" content="opencode plugin, opencode file attach, opencode file picker, attach files in opencode, opencode cli attach image, opencode tui plugin, terminal file picker, ai coding agent attachments, opencode image paste, opensource">
+<meta name="author" content="Priyanshu Yadav (Shivaay)">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://shivaay20005.github.io/opencode-file-attach/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="opencode-file-attach — attach files in the OpenCode terminal">
+<meta property="og:description" content="Native file picker for the OpenCode TUI. Alt+A to attach files, folders, images, videos, PDFs and apps. Windows, macOS, Linux. MIT.">
+<meta property="og:url" content="https://shivaay20005.github.io/opencode-file-attach/">
+<meta property="og:image" content="https://shivaay20005.github.io/opencode-file-attach/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="opencode-file-attach — attach files in the OpenCode terminal">
+<meta name="twitter:description" content="Native file picker for the OpenCode TUI. Alt+A, Ctrl+P, /attach, or paste a screenshot with Ctrl+V.">
+<meta name="twitter:image" content="https://shivaay20005.github.io/opencode-file-attach/assets/og.png">
+<meta name="theme-color" content="#0b0e14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0e14'/%3E%3Cpath d='M18 40l10-16 8 12 6-8 6 12H18z' fill='%23ff7a1a'/%3E%3C/svg%3E">
+<style>
+  :root{--bg:#0b0e14;--panel:#111722;--line:#1f2938;--ink:#e8edf5;--muted:#93a1b5;--accent:#ff7a1a;--accent2:#ffb347;--ok:#3ddc97}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background-image:radial-gradient(900px 400px at 15% -10%,rgba(255,122,26,.14),transparent 60%),linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:auto,48px 48px,48px 48px}
+  a{color:var(--accent2);text-decoration:none}
+  a:hover{text-decoration:underline}
+  code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  header{position:sticky;top:0;z-index:10;backdrop-filter:blur(10px);background:rgba(11,14,20,.82);border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{font-weight:700;font-size:15px;letter-spacing:.02em}
+  .brand span{color:var(--accent)}
+  nav a{margin-left:18px;font-size:14px;color:var(--muted)}
+  nav a:hover{color:var(--ink)}
+  .hero{padding:86px 0 56px;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+  .pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);color:var(--muted);font-size:13px;border-radius:999px;padding:5px 12px;margin-bottom:22px}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--ok)}
+  h1{font-size:clamp(34px,5.4vw,58px);line-height:1.05;letter-spacing:-.03em;margin:0 0 18px}
+  h1 .accent{color:var(--accent)}
+  .lede{color:var(--muted);font-size:18px;max-width:52ch;margin:0 0 28px}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:26px}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-weight:650;font-size:15px;padding:12px 18px;border-radius:10px;border:1px solid var(--line);color:var(--ink);background:var(--panel)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#120a02}
+  .btn:hover{text-decoration:none;transform:translateY(-1px)}
+  .keys{display:flex;flex-wrap:wrap;gap:8px;color:var(--muted);font-size:13px}
+  kbd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:2px 7px;background:#0f1520;color:var(--ink)}
+  .term{background:#080b11;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+  .term-bar{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line);background:#0c1018}
+  .term-bar i{width:10px;height:10px;border-radius:50%;display:block}
+  .term-body{padding:18px;font-size:13.5px;line-height:1.75;color:#c9d4e3;white-space:pre-wrap}
+  .term-body .g{color:#6f7f95}
+  .term-body .o{color:var(--accent2)}
+  .chip{display:inline-block;border:1px solid #2b3a50;background:#111a27;border-radius:7px;padding:1px 8px;margin:2px 4px 2px 0;color:#dfe8f4;font-size:12.5px}
+  .chip.img{border-color:#3d2b1a;background:#1c130a;color:var(--accent2)}
+  section{padding:56px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(24px,3.2vw,34px);letter-spacing:-.02em;margin:0 0 8px}
+  .sub{color:var(--muted);margin:0 0 28px;max-width:70ch}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
+  .card h3{margin:0 0 8px;font-size:16px}
+  .card p{margin:0;color:var(--muted);font-size:14.5px}
+  .card .n{color:var(--accent);font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;margin-bottom:10px;display:block}
+  table{width:100%;border-collapse:collapse;font-size:14.5px}
+  th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+  .tablewrap{border:1px solid var(--line);border-radius:12px;overflow:auto;background:var(--panel)}
+  pre{background:#080b11;border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow:auto;font-size:13.5px;color:#d7e0ec;position:relative}
+  pre .c{color:#6f7f95}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:10px}
+  summary{cursor:pointer;font-weight:600}
+  details p{color:var(--muted);margin:10px 0 0}
+  .author{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .avatar{width:72px;height:72px;border-radius:16px;background:linear-gradient(135deg,var(--accent),#7c2d12);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:26px;color:#170b02}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .tag{font-size:12.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:#0f1520}
+  footer{border-top:1px solid var(--line);padding:30px 0 46px;color:var(--muted);font-size:14px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
+  @media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:54px}.grid3{grid-template-columns:1fr}.split{grid-template-columns:1fr}nav{display:none}.author{grid-template-columns:1fr}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "opencode-file-attach",
+      "alternateName": "OpenCode File Attach Plugin",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Windows, macOS, Linux",
+      "description": "Free, open-source native file picker plugin for the OpenCode terminal (TUI). Attach files, folders, images, videos, PDFs and apps directly in the prompt with Alt+A, Ctrl+P, /attach, or paste clipboard images with Ctrl+V.",
+      "softwareVersion": "1.0.0",
+      "license": "https://opensource.org/licenses/MIT",
+      "isAccessibleForFree": true,
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+      "url": "https://shivaay20005.github.io/opencode-file-attach/",
+      "codeRepository": "https://github.com/Shivaay20005/opencode-file-attach",
+      "downloadUrl": "https://github.com/Shivaay20005/opencode-file-attach/releases/tag/v1.0.0",
+      "programmingLanguage": "TypeScript",
+      "author": {
+        "@type": "Person",
+        "name": "Priyanshu Yadav",
+        "alternateName": "Shivaay",
+        "url": "https://github.com/Shivaay20005",
+        "sameAs": ["https://github.com/Shivaay20005"]
+      },
+      "keywords": "opencode plugin, opencode file picker, attach files in opencode, opencode terminal, file attachment, clipboard image paste, developer tools, TypeScript"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "What is opencode-file-attach?", "acceptedAnswer": {"@type": "Answer", "text": "opencode-file-attach is a free, open-source plugin for the OpenCode terminal (TUI) that opens your operating system's native file picker and inserts the chosen files, folders, images, videos, PDFs, or apps into the prompt."}},
+        {"@type": "Question", "name": "How do I attach files in the OpenCode terminal?", "acceptedAnswer": {"@type": "Answer", "text": "Install the plugin, then press Alt+A in the OpenCode TUI, run the /attach slash command, or open the command palette with Ctrl+P and choose 'Attach files or folder'."}},
+        {"@type": "Question", "name": "Can I attach images, videos, and PDFs?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Picked images, PDFs, and videos become attachment chips in the prompt. Apps and other file types are inserted as paths. Copy a screenshot and press Ctrl+V to attach from the clipboard."}},
+        {"@type": "Question", "name": "How do I paste a clipboard image in OpenCode?", "acceptedAnswer": {"@type": "Answer", "text": "Copy an image or files to your clipboard and press Ctrl+V in the prompt. The plugin captures the clipboard, attaches the content, and restores your previous clipboard afterward."}},
+        {"@type": "Question", "name": "Which platforms are supported?", "acceptedAnswer": {"@type": "Answer", "text": "Windows (PowerShell + WinForms), macOS (osascript), and Linux (zenity, kdialog, or yad, plus wl-clipboard or xclip)."}},
+        {"@type": "Question", "name": "Is opencode-file-attach free and private?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It is MIT licensed and runs locally. No telemetry, no network calls, no model calls. The plugin only supplies local file paths to OpenCode."}}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">opencode-<span>file-attach</span></div>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#install">Install</a>
+      <a href="#faq">FAQ</a>
+      <a href="#developer">Developer</a>
+      <a href="https://github.com/Shivaay20005/opencode-file-attach">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" style="border-top:0">
+    <div>
+      <div class="pill"><span class="dot"></span> OpenCode TUI plugin · v1.0.0 · MIT</div>
+      <h1>Attach anything.<br><span class="accent">Stay in the terminal.</span></h1>
+      <p class="lede">opencode-file-attach adds a native file picker to the OpenCode prompt. Pick files, folders, images, videos, PDFs, and apps from your OS — or paste a screenshot straight in.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/Shivaay20005/opencode-file-attach">Get it on GitHub</a>
+        <a class="btn" href="https://github.com/Shivaay20005/opencode-file-attach/releases/tag/v1.0.0">Release v1.0.0</a>
+      </div>
+      <div class="keys">
+        <span><kbd>Alt</kbd>+<kbd>A</kbd> picker</span>
+        <span><kbd>Ctrl</kbd>+<kbd>P</kbd> palette</span>
+        <span><kbd>/attach</kbd> command</span>
+        <span><kbd>Ctrl</kbd>+<kbd>V</kbd> clipboard image</span>
+      </div>
+    </div>
+    <div class="term" aria-hidden="true">
+      <div class="term-bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div>
+      <div class="term-body"><span class="g">~/project</span> $ opencode
+
+<span class="o">attach</span> analyze these files and summarise
+  <span class="chip img">screenshot.png</span><span class="chip">report.pdf</span><span class="chip">demo.mp4</span>
+  <span class="chip">src/</span>
+
+<span class="g">+ attach</span>   <span class="g">Alt+A</span>  <span class="g">Ctrl+V paste</span></div>
+    </div>
+  </section>
+
+  <section id="features">
+    <h2>Everything you need to attach files in OpenCode</h2>
+    <p class="sub">One plugin file. No config editing. No cloud, no telemetry, no model calls.</p>
+    <div class="grid3">
+      <div class="card"><span class="n">01</span><h3>Native file picker</h3><p>Windows WinForms, macOS osascript, Linux zenity / kdialog / yad. Files multi-select or Folder.</p></div>
+      <div class="card"><span class="n">02</span><h3>Images, videos, PDFs, apps</h3><p>Picked media becomes attachment chips. Everything else lands as a clean path in the prompt.</p></div>
+      <div class="card"><span class="n">03</span><h3>Ctrl+V clipboard paste</h3><p>Copy a screenshot or files and paste directly in the prompt. Your previous clipboard is restored.</p></div>
+      <div class="card"><span class="n">04</span><h3>Four ways to trigger</h3><p>Alt+A, Ctrl+P command palette, /attach and /file commands, and a + attach button on the prompt.</p></div>
+      <div class="card"><span class="n">05</span><h3>Structural locator</h3><p>Finds the prompt textarea by handlePaste, submit, and extmarks — not by placeholder text.</p></div>
+      <div class="card"><span class="n">06</span><h3>Zero footprint</h3><p>Copies into ~/.config/opencode/plugins/file-attach/. Up to 32 paths per pick. Offline by design.</p></div>
+    </div>
+  </section>
+
+  <section id="install">
+    <h2>Install in one copy-paste</h2>
+    <p class="sub">Clone, run the installer, reload OpenCode. Works with Windows PowerShell 5.1+ and POSIX shells.</p>
+    <div class="split">
+      <div>
+        <pre><span class="c"># Windows (PowerShell)</span>
+git clone https://github.com/Shivaay20005/opencode-file-attach.git
+cd opencode-file-attach
+.\install.ps1
+opencode reload</pre>
+      </div>
+      <div>
+        <pre><span class="c"># macOS / Linux</span>
+git clone https://github.com/Shivaay20005/opencode-file-attach.git
+cd opencode-file-attach
+chmod +x install.sh
+./install.sh
+opencode reload</pre>
+      </div>
+    </div>
+  </section>
+
+  <section id="shortcuts">
+    <h2>Shortcuts</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Open attach</th><th>How</th></tr></thead>
+        <tbody>
+          <tr><td><kbd>Alt</kbd>+<kbd>A</kbd></td><td>Fastest — anywhere in the OpenCode TUI</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>P</kbd> → Attach</td><td>Command palette entry (palette: true, suggested: true)</td></tr>
+          <tr><td><kbd>/attach</kbd> or <kbd>/file</kbd></td><td>Slash command in the prompt</td></tr>
+          <tr><td>+ attach button</td><td>Click at the bottom-right of the prompt</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>V</kbd></td><td>Paste a clipboard image or copied files as attachment chips</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="platforms">
+    <h2>Platform support</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Platform</th><th>File dialog</th><th>Clipboard bridge</th><th>Requirements</th></tr></thead>
+        <tbody>
+          <tr><td>Windows</td><td>PowerShell + WinForms</td><td>clipboard.ps1 — images, copied files, text</td><td>PowerShell 5.1+, built in</td></tr>
+          <tr><td>macOS</td><td>osascript</td><td>osascript image capture, pbpaste/pbcopy</td><td>Built in</td></tr>
+          <tr><td>Linux</td><td>zenity, kdialog, or yad</td><td>wl-paste/wl-copy or xclip/xsel</td><td>Install one dialog tool + one clipboard tool</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2>FAQ</h2>
+    <details open><summary>What is opencode-file-attach?</summary><p>A plugin for the OpenCode terminal (TUI) that opens your operating system's native file picker and inserts the chosen files, folders, images, videos, PDFs, or apps into the prompt. It is the missing attach button for OpenCode's CLI.</p></details>
+    <details><summary>How do I attach files in the OpenCode terminal?</summary><p>Install the plugin, then press Alt+A in the OpenCode TUI, run the /attach slash command, or open the command palette with Ctrl+P and choose "Attach files or folder".</p></details>
+    <details><summary>Can I attach images, videos, and PDFs?</summary><p>Yes. Picked images, PDFs, and videos become attachment chips in the prompt. Apps and other files are inserted as paths. You can also copy a screenshot and press Ctrl+V in the prompt.</p></details>
+    <details><summary>How do I paste a clipboard image in OpenCode?</summary><p>Copy an image or files to your clipboard and press Ctrl+V in the prompt. The plugin captures the clipboard content, attaches it, and restores your previous clipboard afterward.</p></details>
+    <details><summary>Is it free? Does it send anything to the cloud?</summary><p>Free and open source under MIT. No telemetry, no network calls, no model calls. It runs local helper scripts and only supplies file paths to OpenCode.</p></details>
+    <details><summary>Which OpenCode version does it support?</summary><p>Built and verified against @opencode/plugin 2.2.6. The plugin finds the prompt textarea structurally, so it survives placeholder changes after a conversation starts.</p></details>
+  </section>
+
+  <section id="developer">
+    <h2>About the developer</h2>
+    <div class="author">
+      <div class="avatar">S</div>
+      <div>
+        <h3 style="margin:0 0 6px">Shivaay — Priyanshu Yadav</h3>
+        <p style="margin:0;color:var(--muted)">Developer building open-source tools for AI-assisted coding and terminal workflows. Creator of opencode-file-attach — made by heart for people who live in the terminal.</p>
+        <p style="margin:10px 0 0"><a href="https://github.com/Shivaay20005">github.com/Shivaay20005</a></p>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag">#opencode</span><span class="tag">#opencodeplugin</span><span class="tag">#filepicker</span><span class="tag">#cli</span><span class="tag">#tui</span><span class="tag">#typescript</span><span class="tag">#developer-tools</span><span class="tag">#aicoding</span><span class="tag">#codingagents</span><span class="tag">#opensource</span><span class="tag">#windows</span><span class="tag">#macos</span><span class="tag">#linux</span>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span>MIT © Priyanshu Yadav (Shivaay)</span>
+  <span><a href="https://github.com/Shivaay20005/opencode-file-attach">GitHub</a> · <a href="https://github.com/Shivaay20005/opencode-file-attach/releases">Releases</a> · <a href="llms.txt">llms.txt</a></span>
+</footer>
+</body>
+</html>

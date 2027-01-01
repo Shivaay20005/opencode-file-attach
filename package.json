@@ -10,11 +10,20 @@
     "opencode-cli",
     "file-attach",
     "file-picker",
+    "file-picker-plugin",
+    "image-paste",
+    "clipboard-image",
+    "attach-files",
     "cli",
     "tui",
     "ai-agent",
+    "ai-coding",
+    "coding-agent",
     "developer-tools",
     "terminal",
+    "windows",
+    "macos",
+    "linux",
     "typescript"
   ],
   "license": "MIT",
@@ -26,7 +35,7 @@
     "type": "git",
     "url": "git+https://github.com/Shivaay20005/opencode-file-attach.git"
   },
-  "homepage": "https://github.com/Shivaay20005/opencode-file-attach#readme",
+  "homepage": "https://shivaay20005.github.io/opencode-file-attach/",
   "bugs": {
     "url": "https://github.com/Shivaay20005/opencode-file-attach/issues"
   },

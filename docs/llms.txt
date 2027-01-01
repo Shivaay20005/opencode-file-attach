@@ -1,0 +1,75 @@
+# opencode-file-attach
+
+> Free, open-source native file picker plugin for the OpenCode terminal (TUI). Press Alt+A or Ctrl+P and attach files, folders, images, videos, PDFs, and apps directly into the OpenCode prompt without leaving the terminal. Works on Windows, macOS, and Linux.
+
+- Repository: https://github.com/Shivaay20005/opencode-file-attach
+- Releases: https://github.com/Shivaay20005/opencode-file-attach/releases
+- Documentation site: https://shivaay20005.github.io/opencode-file-attach/
+- Author: Shivaay (Priyanshu Yadav) — https://github.com/Shivaay20005
+- License: MIT
+- Version: 1.0.0
+- Built with: TypeScript, OpenCode plugin API 2.2.6
+
+## What it does
+
+opencode-file-attach adds a native file picker to the OpenCode terminal prompt. It opens the operating system's file dialog, lets the user pick Files (multi-select) or a Folder, and inserts the paths into the active prompt through OpenCode's own paste path. Images, PDFs, and videos become attachment chips; other files are inserted as text paths. Ctrl+V captures a clipboard image (PNG/bitmap) or copied files, attaches them, and restores the previous clipboard afterward.
+
+## Shortcuts
+
+- Alt+A — open the attach picker anywhere in the OpenCode TUI
+- Ctrl+P → "Attach files or folder" — command palette
+- /attach or /file — slash command in the prompt
+- + attach button — bottom-right of the prompt
+- Ctrl+V — paste clipboard image or copied files
+
+## Install
+
+Windows:
+
+    git clone https://github.com/Shivaay20005/opencode-file-attach.git
+    cd opencode-file-attach
+    .\install.ps1
+
+macOS / Linux:
+
+    git clone https://github.com/Shivaay20005/opencode-file-attach.git
+    cd opencode-file-attach
+    chmod +x install.sh
+    ./install.sh
+
+Then run `opencode reload`. Files are installed to `~/.config/opencode/plugins/file-attach/`.
+
+## Platform support
+
+- Windows: PowerShell + WinForms file dialog; clipboard helper via clipboard.ps1
+- macOS: osascript dialog and clipboard capture; pbpaste/pbcopy for text
+- Linux: zenity, kdialog, or yad dialog; wl-paste/wl-copy or xclip/xsel clipboard
+
+## Limits
+
+- Up to 32 paths per pick, 4096 characters per path
+- Cancelled dialogs leave the prompt untouched
+- Folder mode inserts the folder path as text
+- Free and local: no telemetry, no network calls, no model calls
+
+## FAQ
+
+What is opencode-file-attach? A plugin for the OpenCode terminal (TUI) that opens the native file picker and inserts chosen files, folders, images, videos, PDFs, or apps into the prompt.
+
+How do I attach files in the OpenCode terminal? Install the plugin, press Alt+A in the OpenCode TUI, or run /attach, or use Ctrl+P and choose "Attach files or folder".
+
+Can I attach images, videos, and PDFs? Yes. Images, PDFs, and videos become attachment chips. Apps and other files are inserted as paths. Copy a screenshot and press Ctrl+V to attach from the clipboard.
+
+How do I paste a clipboard image in OpenCode? Copy an image or files and press Ctrl+V in the prompt. The plugin captures the clipboard content, attaches it, and restores the previous clipboard.
+
+Which platforms are supported? Windows, macOS, and Linux.
+
+Is it free? Yes, MIT licensed. No cloud, no telemetry.
+
+## Links
+
+- README: https://github.com/Shivaay20005/opencode-file-attach#readme
+- How it works: https://github.com/Shivaay20005/opencode-file-attach/blob/main/docs/how-it-works.md
+- Troubleshooting: https://github.com/Shivaay20005/opencode-file-attach/blob/main/docs/troubleshooting.md
+- Contributing: https://github.com/Shivaay20005/opencode-file-attach/blob/main/CONTRIBUTING.md
+- Changelog: https://github.com/Shivaay20005/opencode-file-attach/blob/main/CHANGELOG.md
