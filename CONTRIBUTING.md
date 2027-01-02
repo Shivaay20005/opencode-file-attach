@@ -27,7 +27,7 @@ npm run check
 
 1. Copy `tui.tsx`, `pick.ps1`, and `LICENSE` into `~/.config/opencode/plugins/file-attach/`.
    Or run `./install.ps1` / `./install.sh`.
-2. Run `opencode reload`, or restart OpenCode.
+2. Close and reopen the OpenCode TUI (on Windows, a full restart is required for the clipboard helper and `Ctrl+V` hook).
 3. Test all four entry points:
    - `Alt+A`
    - `Ctrl+P` → `Attach files or folder`

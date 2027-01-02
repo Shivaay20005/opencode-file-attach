@@ -31,8 +31,9 @@ In short: it is the missing attach button for the OpenCode CLI.
 git clone https://github.com/Shivaay20005/opencode-file-attach.git
 cd opencode-file-attach
 .\install.ps1
-opencode reload
 ```
+
+Then close and reopen OpenCode so the TUI plugin and Windows clipboard hook load.
 
 ### macOS / Linux
 
@@ -41,8 +42,9 @@ git clone https://github.com/Shivaay20005/opencode-file-attach.git
 cd opencode-file-attach
 chmod +x install.sh
 ./install.sh
-opencode reload
 ```
+
+Then restart OpenCode.
 
 The installer copies `tui.tsx`, `pick.ps1`, `clipboard.ps1`, and `LICENSE` into `~/.config/opencode/plugins/file-attach/`. Nothing else in OpenCode is modified.
 
@@ -62,7 +64,7 @@ Uninstall with `.\install.ps1 -Uninstall` on Windows or `./install.sh --uninstal
 
 | Platform | File dialog | Clipboard bridge | Requirements |
 |---|---|---|---|
-| Windows | PowerShell + WinForms | `clipboard.ps1` — images, copied files, text | PowerShell 5.1+, built in |
+| Windows | PowerShell + WinForms | `clipboard.ps1` — persistent helper with low-level `Ctrl+V` hook for images, copied files, and text | PowerShell 5.1+, built in |
 | macOS | `osascript` | `osascript` image capture, `pbpaste` / `pbcopy` | Built in |
 | Linux | `zenity`, `kdialog`, or `yad` | `wl-paste` / `wl-copy` or `xclip` / `xsel` | Install one dialog tool + one clipboard tool |
 
@@ -137,7 +139,7 @@ Built and verified against `@opencode/plugin` 2.2.6. The plugin finds the prompt
 
 ### How do I install opencode-file-attach?
 
-Clone the repository, run `.\install.ps1` on Windows PowerShell or `./install.sh` on macOS and Linux, then run `opencode reload`. The installer copies `tui.tsx`, `pick.ps1`, and `clipboard.ps1` into `~/.config/opencode/plugins/file-attach/`.
+Clone the repository, run `.\install.ps1` on Windows PowerShell or `./install.sh` on macOS and Linux, then close and reopen OpenCode. On Windows the clipboard helper and its `Ctrl+V` hook start when the TUI launches, so a full restart is required. The installer copies `tui.tsx`, `pick.ps1`, and `clipboard.ps1` into `~/.config/opencode/plugins/file-attach/`.
 
 ### Why isn't the + attach button visible?
 

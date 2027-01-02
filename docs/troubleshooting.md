@@ -15,7 +15,7 @@
    Get-ChildItem "$HOME\.config\opencode\plugins\file-attach"
    ```
 
-2. Restart OpenCode completely, or run `opencode reload`.
+2. Restart OpenCode completely — close the TUI window and reopen it. The TUI plugin and the Windows clipboard helper load at TUI startup; `opencode reload` reloads config but does not respawn the helper in the running TUI.
 3. Press `Ctrl+P` and search for `Attach`.
 4. If another plugin claims a conflicting keybind for `Alt+A`, use `Ctrl+P` or `/attach` instead. The keybind is `Alt+A`; slash commands are `/attach` and `/file`.
 
@@ -68,7 +68,7 @@ macOS includes `pbcopy`/`pbpaste`. Windows includes PowerShell clipboard cmdlets
 
 The plugin intercepts `Ctrl+V` only while the prompt textarea is focused and only when the clipboard holds an image or copied files.
 
-- **Windows:** restart OpenCode after reinstalling so `clipboard.ps1` is present next to `tui.tsx`. Verify the installed folder contains `clipboard.ps1`.
+- **Windows:** a full close and reopen of the TUI is required after installing or updating — `clipboard.ps1` must be present next to `tui.tsx`, and its `Ctrl+V` keyboard hook only starts when the TUI launches. If it still fails, check for a `powershell.exe` child process running `clipboard.ps1`; the helper normally stays alive while OpenCode is open. Text-only clipboards are passed through to the terminal by design.
 - **macOS:** copied images usually arrive as `PNGf` or `TIFF`; the plugin converts TIFF with `sips`.
 - **Linux:** install `wl-clipboard` (Wayland) or `xclip` (X11). Check `wl-paste --list-types` while the image is copied; `image/png` must be listed.
 - **Clipboard holds only text:** the plugin falls through to OpenCode's built-in paste, so text behavior is unchanged.

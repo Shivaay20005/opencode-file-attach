@@ -12,7 +12,7 @@
 
 ## What it does
 
-opencode-file-attach adds a native file picker to the OpenCode terminal prompt. It opens the operating system's file dialog, lets the user pick Files (multi-select) or a Folder, and inserts the paths into the active prompt through OpenCode's own paste path. Images, PDFs, and videos become attachment chips; other files are inserted as text paths. Ctrl+V captures a clipboard image (PNG/bitmap) or copied files, attaches them, and restores the previous clipboard afterward.
+opencode-file-attach adds a native file picker to the OpenCode terminal prompt. It opens the operating system's file dialog, lets the user pick Files (multi-select) or a Folder, and inserts the paths into the active prompt through OpenCode's own paste path. Images, PDFs, and videos become attachment chips; other files are inserted as text paths. Ctrl+V captures a clipboard image (PNG/bitmap) or copied files, attaches them, and restores the previous clipboard afterward. On Windows, a low-level keyboard hook in clipboard.ps1 catches Ctrl+V before Windows Terminal swallows it, then passes the paste to the TUI plugin.
 
 ## Shortcuts
 
@@ -37,11 +37,11 @@ macOS / Linux:
     chmod +x install.sh
     ./install.sh
 
-Then run `opencode reload`. Files are installed to `~/.config/opencode/plugins/file-attach/`.
+Then close and reopen the OpenCode TUI. Files are installed to `~/.config/opencode/plugins/file-attach/`. On Windows, a full restart is required so the clipboard helper and Ctrl+V hook load; `opencode reload` does not respawn the TUI plugin.
 
 ## Platform support
 
-- Windows: PowerShell + WinForms file dialog; clipboard helper via clipboard.ps1
+- Windows: PowerShell + WinForms file dialog; persistent clipboard helper via clipboard.ps1 with a WH_KEYBOARD_LL Ctrl+V hook for clipboard images and copied files
 - macOS: osascript dialog and clipboard capture; pbpaste/pbcopy for text
 - Linux: zenity, kdialog, or yad dialog; wl-paste/wl-copy or xclip/xsel clipboard
 
@@ -60,7 +60,7 @@ How do I attach files in the OpenCode terminal? Install the plugin, press Alt+A 
 
 Can I attach images, videos, and PDFs? Yes. Images, PDFs, and videos become attachment chips. Apps and other files are inserted as paths. Copy a screenshot and press Ctrl+V to attach from the clipboard.
 
-How do I paste a clipboard image in OpenCode? Copy an image or files and press Ctrl+V in the prompt. The plugin captures the clipboard content, attaches it, and restores the previous clipboard.
+How do I paste a clipboard image in OpenCode? Copy an image or files and press Ctrl+V in the prompt. On Windows, restart OpenCode after installing so the clipboard helper and keyboard hook are running. The plugin captures the clipboard content, attaches it, and restores the previous clipboard.
 
 Which platforms are supported? Windows, macOS, and Linux.
 

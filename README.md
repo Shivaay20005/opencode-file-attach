@@ -57,7 +57,7 @@ The command is registered with `palette: true` and `suggested: true`, so it appe
 - Lets you pick **Files** (multi-select, all file types) or a **Folder**.
 - Inserts picked paths into the active prompt through OpenCode's own paste path.
 - **Images, PDFs, videos, and apps** become attachment chips; every other file is inserted as a path.
-- **`Ctrl+V`** captures a clipboard image (PNG/bitmap) or copied files, attaches them, and restores the original clipboard afterward.
+- **`Ctrl+V`** captures a clipboard image (PNG/bitmap) or copied files, attaches them, and restores the original clipboard afterward. On Windows, a low-level keyboard hook catches the keystroke before the terminal swallows it.
 - Restores your previous clipboard after the paste.
 - Works entirely offline. Nothing is uploaded, tracked, or sent anywhere — the plugin only supplies local file paths.
 
@@ -109,12 +109,6 @@ Uninstall:
 ./install.sh --uninstall
 ```
 
-Then reload or restart OpenCode:
-
-```bash
-opencode reload
-```
-
 The installer copies `tui.tsx`, `pick.ps1`, `clipboard.ps1`, and `LICENSE` into:
 
 ```
@@ -122,6 +116,8 @@ The installer copies `tui.tsx`, `pick.ps1`, `clipboard.ps1`, and `LICENSE` into:
 ```
 
 OpenCode is not modified anywhere else.
+
+Then **close and reopen the OpenCode TUI** so the plugin and clipboard helper load. On Windows a full restart matters for `Ctrl+V`: `opencode reload` refreshes configuration but does not respawn the TUI plugin or its clipboard hook in an already-running terminal.
 
 ## Use
 
@@ -145,7 +141,7 @@ Limits and behavior:
 
 | Platform | File dialog | Clipboard bridge + `Ctrl+V` image paste | Requirements |
 |---|---|---|---|
-| Windows | PowerShell + WinForms | persistent PowerShell helper (`clipboard.ps1`): images, copied files, text via `Get-Clipboard`/`Set-Clipboard` | Windows PowerShell 5.1+ (built in) |
+| Windows | PowerShell + WinForms | persistent PowerShell helper (`clipboard.ps1`) with a `WH_KEYBOARD_LL` Ctrl+V hook: images, copied files, text via `Get-Clipboard`/`Set-Clipboard` | Windows PowerShell 5.1+ (built in) |
 | macOS | `osascript` | `osascript` PNG/TIFF capture + `pbpaste`/`pbcopy` text | Built in |
 | Linux | `zenity`, `kdialog`, or `yad` | `wl-paste`/`wl-copy` or `xclip`/`xsel` image capture + text | At least one dialog tool and one clipboard tool |
 
@@ -182,6 +178,11 @@ Alt+A / Ctrl+P / /attach / + attach
         -> wait 1.8s for paste to consume paths
         -> restore previous clipboard if unchanged
         -> success toast
+
+Windows Ctrl+V with an image or copied files
+        -> clipboard.ps1 WH_KEYBOARD_LL hook sees Ctrl+V in the OpenCode window
+        -> swallows the key and writes PASTE to stderr
+        -> tui.tsx paste handler snapshots the clipboard, attaches, restores
 ```
 
 Details, guards, and failure modes: [docs/how-it-works.md](docs/how-it-works.md).
@@ -202,7 +203,7 @@ Yes. Picked images, PDFs, and videos become attachment chips in the prompt. Apps
 
 ### How do I paste a clipboard image in OpenCode?
 
-Copy an image or files to your clipboard and press **`Ctrl+V`** in the prompt. The plugin captures the clipboard content, attaches it, and restores your previous clipboard.
+Copy an image or files to your clipboard and press **`Ctrl+V`** in the prompt. The plugin captures the clipboard content, attaches it, and restores your previous clipboard. On Windows, restart OpenCode completely after installing or updating so the clipboard helper and its Ctrl+V hook are running.
 
 ### Which platforms are supported?
 
@@ -220,8 +221,9 @@ The plugin saves your clipboard before pasting and restores it after the paste i
 
 | Symptom | Fix |
 |---|---|
-| `Alt+A` does nothing | Restart OpenCode or run `opencode reload`; verify `~/.config/opencode/plugins/file-attach/tui.tsx` exists |
-| Command missing from `Ctrl+P` | Upgrade to this release, reload OpenCode, search `Attach` |
+| `Alt+A` does nothing | Close and reopen the OpenCode TUI; verify `~/.config/opencode/plugins/file-attach/tui.tsx` exists |
+| Command missing from `Ctrl+P` | Upgrade to this release, close and reopen OpenCode, search `Attach` |
+| `Ctrl+V` image paste does nothing on Windows | Close and reopen the OpenCode TUI completely (`opencode reload` does not respawn the TUI plugin); confirm `clipboard.ps1` sits next to `tui.tsx` and a `powershell.exe ... clipboard.ps1` helper is running |
 | No Linux dialog | Install `zenity`, `kdialog`, or `yad` |
 | "Could not open the system clipboard" | Install `wl-clipboard`, `xclip`, or `xsel` on Linux |
 | `+ attach` button overlaps text | Open an issue with terminal dimensions and OpenCode version; keyboard shortcuts are unaffected |

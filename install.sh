@@ -18,7 +18,7 @@ if [[ "${1:-}" == "--uninstall" ]]; then
   if [[ -d "$TARGET" ]]; then
     rm -rf "$TARGET"
     echo "Removed $TARGET"
-    echo "Restart OpenCode (or run: opencode reload) to unload the plugin."
+    echo "Restart OpenCode to unload the plugin."
   else
     echo "Nothing to remove at $TARGET"
   fi
@@ -44,5 +44,7 @@ echo
 echo "opencode-file-attach installed"
 echo "  plugin: $TARGET"
 echo "  open:   Alt+A, or Ctrl+P -> Attach files or folder, or /attach"
-echo "  next:   restart OpenCode (or run: opencode reload)"
+echo "  paste:  Ctrl+V for clipboard images and copied files"
+echo "  next:   close and reopen the OpenCode TUI so the plugin loads"
+echo "          (opencode reload does not respawn the TUI plugin)"
 echo

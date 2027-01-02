@@ -113,7 +113,7 @@
   <p>On Windows PowerShell:</p>
   <pre><code>Get-ChildItem "$HOME\.config\opencode\plugins\file-attach"</code></pre>
   <ol start="2">
-    <li>Restart OpenCode completely, or run <code>opencode reload</code>.</li>
+    <li>Restart OpenCode completely — close the TUI window and reopen it. The TUI plugin and the Windows clipboard helper load at TUI startup; <code>opencode reload</code> reloads config but does not respawn the helper in the running TUI.</li>
     <li>Press <code>Ctrl+P</code> and search for <code>Attach</code>.</li>
     <li>If another plugin claims a conflicting keybind for <code>Alt+A</code>, use <code>Ctrl+P</code> or <code>/attach</code> instead. The keybind is <code>Alt+A</code>; slash commands are <code>/attach</code> and <code>/file</code>.</li>
   </ol>
@@ -153,7 +153,7 @@ sudo apt install xclip</code></pre>
   <h2>Ctrl+V does not attach a copied image</h2>
   <p>The plugin intercepts <code>Ctrl+V</code> only while the prompt textarea is focused and only when the clipboard holds an image or copied files.</p>
   <ul>
-    <li><strong>Windows:</strong> restart OpenCode after reinstalling so <code>clipboard.ps1</code> is present next to <code>tui.tsx</code>. Verify the installed folder contains <code>clipboard.ps1</code>.</li>
+    <li><strong>Windows:</strong> a full close and reopen of the TUI is required after installing or updating — <code>clipboard.ps1</code> must be present next to <code>tui.tsx</code>, and its <code>Ctrl+V</code> keyboard hook only starts when the TUI launches. If it still fails, check for a <code>powershell.exe</code> child process running <code>clipboard.ps1</code>; the helper normally stays alive while OpenCode is open. Text-only clipboards are passed through to the terminal by design.</li>
     <li><strong>macOS:</strong> copied images usually arrive as <code>PNGf</code> or <code>TIFF</code>; the plugin converts TIFF with <code>sips</code>.</li>
     <li><strong>Linux:</strong> install <code>wl-clipboard</code> (Wayland) or <code>xclip</code> (X11). Check <code>wl-paste --list-types</code> while the image is copied; <code>image/png</code> must be listed.</li>
     <li><strong>Clipboard holds only text:</strong> the plugin falls through to OpenCode's built-in paste, so text behavior is unchanged.</li>

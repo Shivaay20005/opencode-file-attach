@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented in this file.
 
+## [Unreleased]
+
+### Fixed
+
+- Windows `Ctrl+V` clipboard image paste now works inside Windows Terminal. `clipboard.ps1` runs a `WH_KEYBOARD_LL` hook (`ShivaayPasteHook`) that intercepts `Ctrl+V` in the OpenCode/Rune foreground window when the clipboard holds an image or copied files, swallows the keystroke before the terminal emits it, and prints `PASTE` on stderr so `tui.tsx` can attach the clipboard content and restore the previous clipboard.
+- Fixed helper startup crash on Windows: `GetCurrentThreadId` was imported from `user32.dll` instead of `kernel32.dll`, causing an `EntryPointNotFoundException` on the hook thread and an immediate exit code 2.
+- Installer and docs now tell users to close and reopen the OpenCode TUI on Windows; `opencode reload` refreshes config but does not respawn the TUI plugin or clipboard helper in a running terminal.
+
 ## [1.0.0] - 2027-01-01
 
 ### Added

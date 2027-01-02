@@ -17,7 +17,7 @@ On setup, the plugin registers:
 1. A `mode: "global"` keymap layer with priority 10 for `shivaay.file.attach`.
 2. A `mode: "global"` keymap layer with priority 20, targeted at the prompt textarea, for `shivaay.file.paste` on `Ctrl+V`.
 3. An `app` slot containing the overlay button and another containing the command registration component.
-4. A persistent Windows clipboard helper process (started lazily on first paste).
+4. A persistent Windows clipboard helper process, started at setup so its low-level `Ctrl+V` hook is already listening before the first paste.
 
 Slot dispose functions and `clipboardHelper.dispose()` are called when the plugin unloads.
 
@@ -25,14 +25,16 @@ Slot dispose functions and `clipboardHelper.dispose()` are called when the plugi
 
 Plain text pasting stays on OpenCode's built-in `prompt.paste` path. The plugin only intercepts `Ctrl+V` when the clipboard contains an image, or files copied from Explorer/Finder/a file manager.
 
-1. `Ctrl+V` fires `shivaay.file.paste` while the prompt textarea is focused.
+On Windows, Windows Terminal consumes `Ctrl+V` before the TUI sees it. The helper installs a `WH_KEYBOARD_LL` hook (`ShivaayPasteHook`) and watches for `Ctrl+V` while the foreground window title is OpenCode or Rune (`OC`, `OC | …`, `OC - …`, or a title containing `OpenCode`) and the clipboard holds an image or file list. It swallows the keystroke, writes `PASTE` to stderr, and the TUI plugin performs the paste. Text-only clipboards pass through untouched to the terminal.
+
+1. The helper hook emits `PASTE` (Windows) or `Ctrl+V` reaches `shivaay.file.paste` in the prompt textarea (macOS/Linux, or a terminal that lets the key through).
 2. The clipboard snapshot is captured:
    - **Windows:** persistent PowerShell helper checks `ContainsImage()` (saves PNG) and `ContainsFileDropList()`.
    - **macOS:** `osascript` detects PNG/TIFF clipboard image, writes PNG, or reads file aliases.
    - **Linux:** `wl-paste --list-types` / `xclip -t TARGETS` looks for `image/png` or `text/uri-list`.
 3. If the clipboard holds neither image nor files, the plugin dispatches OpenCode's `prompt.paste` immediately. Text behavior is unchanged.
 4. Otherwise it writes the temp image path or newline-separated file paths to the clipboard, dispatches `prompt.paste` so OpenCode creates the attachment chips, waits 1.8 seconds, and restores the original clipboard image/file list.
-5. On repeated key presses while a paste is in flight, `pasteRunning` drops the extra event.
+5. On repeated key presses while a paste is in flight, `pasteRunning` drops the extra event. The hook debounces identical triggers for 350 ms.
 
 ## Prompt insertion
 
@@ -101,7 +103,7 @@ The plugin probes `zenity`, `kdialog`, and `yad` in that order. Cancel exits wit
 | Linux (Wayland) | `wl-paste --no-newline` / `wl-copy` | `wl-paste --list-types`, then `--type image/png` or `text/uri-list`; restore via `wl-copy --type` |
 | Linux (X11) | `xclip -selection clipboard -out` / `xsel --clipboard --output` | `xclip -t TARGETS`, then `-t image/png` or `-t text/uri-list` |
 
-The Windows helper is a long-lived PowerShell process reading one command per line (`check <png path>`, `restore`, `quit`). Keeping it alive removes the ~300 ms PowerShell startup cost from every `Ctrl+V`. It exits automatically after 5 idle minutes and is killed on plugin unload.
+The Windows helper is a long-lived PowerShell process reading one command per line (`check <path>`, `restore`, `quit`) while also running the embedded C# keyboard hook. Keeping it alive removes the ~300 ms PowerShell startup cost from every `Ctrl+V` and keeps the hook listening. It exits automatically after 5 idle minutes and is killed on plugin unload; the next paste request respawns it. On Windows, `GetCurrentThreadId` must be imported from `kernel32.dll`, not `user32.dll` — the wrong DLL crashed the hook thread on startup.
 
 ## Guardrails
 
