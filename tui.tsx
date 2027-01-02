@@ -191,8 +191,18 @@ type ClipboardPending = {
 class WindowsClipboardHelper {
   private child: ReturnType<typeof spawn> | null = null
   private buffer = ""
+  private stderrBuffer = ""
   private pending: ClipboardPending[] = []
-  private idle: ReturnType<typeof setTimeout> | undefined
+  private pasteHandler: (() => void) | undefined
+
+  setPasteHandler(handler: (() => void) | undefined): void {
+    this.pasteHandler = handler
+  }
+
+  private handlePasteEvent(line: string): void {
+    if (line.trim() !== "PASTE") return
+    this.pasteHandler?.()
+  }
 
   private settle(line: string): void {
     const entry = this.pending.shift()
@@ -230,7 +240,16 @@ class WindowsClipboardHelper {
         index = this.buffer.indexOf("\n")
       }
     })
-    child.stderr?.on("data", () => {})
+    child.stderr?.on("data", (chunk) => {
+      this.stderrBuffer += String(chunk)
+      let index = this.stderrBuffer.indexOf("\n")
+      while (index >= 0) {
+        const line = this.stderrBuffer.slice(0, index).replace(/\r$/, "")
+        this.stderrBuffer = this.stderrBuffer.slice(index + 1)
+        this.handlePasteEvent(line)
+        index = this.stderrBuffer.indexOf("\n")
+      }
+    })
     child.on("error", (error) => this.fail(error.message))
     child.on("exit", (code) => {
       if (this.child === child) this.fail(`clipboard helper exited (${code ?? "?"})`)
@@ -240,14 +259,6 @@ class WindowsClipboardHelper {
 
   warm(): void {
     this.ensure()
-    this.touch()
-  }
-
-  private touch(): void {
-    if (this.idle) clearTimeout(this.idle)
-    this.idle = setTimeout(() => {
-      if (this.pending.length === 0) this.dispose()
-    }, 120000)
   }
 
   request(command: string): Promise<string> {
@@ -258,7 +269,6 @@ class WindowsClipboardHelper {
     }
     const child = this.child
     if (!child || !child.stdin) return Promise.reject(new Error("clipboard helper unavailable"))
-    this.touch()
     return new Promise((resolve, reject) => {
       const timer = setTimeout(() => {
         const index = this.pending.findIndex((entry) => entry.timer === timer)
@@ -271,10 +281,7 @@ class WindowsClipboardHelper {
   }
 
   dispose(): void {
-    if (this.idle) {
-      clearTimeout(this.idle)
-      this.idle = undefined
-    }
+    this.pasteHandler = undefined
     const child = this.child
     this.child = null
     this.fail("clipboard helper disposed")
@@ -558,6 +565,13 @@ export default Plugin.define({
     let pasteRunning = false
 
     clipboardHelper?.warm()
+    clipboardHelper?.setPasteHandler(() => {
+      const target = findPromptTextarea(renderer)
+      if (!target) return
+      const focused = (renderer as any)?.currentFocusedEditor ?? (renderer as any)?.currentFocusedRenderable
+      if (focused && focused !== target) return
+      void pasteFromClipboard()
+    })
 
     async function captureClipboard(): Promise<ClipboardSnapshot> {
       const imageFile = tempPath(`clip-${Date.now()}-${Math.random().toString(16).slice(2)}.png`)
